@@ -5,6 +5,7 @@
 import fs from 'fs';
 import path from 'path';
 import vm from 'vm';
+import crypto from 'crypto';
 
 const OUT = 'dist';
 const SITE = 'https://www.redchairmarketing.ca';
@@ -17,9 +18,11 @@ const { P, T, D, RT, I, BP } = vm.runInNewContext(defs + ';({P,T,D,RT,I,BP})', {
   matchMedia: () => ({ matches: false }), document: {}, window: {}, location: { hash: '', pathname: '/' }, navigator: {},
 });
 
+const APP = 'app.' + crypto.createHash('sha1').update(script).digest('hex').slice(0, 10) + '.js';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const title = k => k === 'home' ? 'Digital Marketing in Vancouver, Whistler & Squamish | Red Chair Marketing' : `${T[k]} | Red Chair Marketing`;
-const NAMES = { seo: 'SEO', website: 'Website development', social: 'Social media management', ecommerce: 'E-commerce management', content: 'Content creation', merchandise: 'Merchandise', work: 'Our work', about: 'About us', pricing: 'Pricing', blog: 'Blog' };
+const NAMES = { seo: 'SEO', website: 'Website development', social: 'Social media management', ecommerce: 'E-commerce management', content: 'Content creation', merchandise: 'Merchandise', work: 'Our work', about: 'About us', pricing: 'Pricing', blog: 'Blog', whistler: 'Whistler', squamish: 'Squamish', vancouver: 'Vancouver' };
+const CITIES = { whistler: 'Whistler', squamish: 'Squamish', vancouver: 'Vancouver' };
 const SERVICES = ['seo', 'website', 'social', 'ecommerce', 'content', 'merchandise'];
 
 function page(k, { notFound = false } = {}) {
@@ -63,6 +66,15 @@ function page(k, { notFound = false } = {}) {
     extra.push({ '@type': k === 'blog' ? 'Blog' : 'WebPage', '@id': url + '#webpage', url, name: t, description: d, isPartOf: { '@id': SITE + '/#website' }, inLanguage: 'en-CA' });
   }
   if (k === 'blog' || post) h = h.replace('</head>', `<link rel="alternate" type="application/rss+xml" title="Red Chair Marketing blog" href="${SITE}/blog/feed.xml">\n</head>`);
+  if (CITIES[k]) {
+    extra.push({ '@type': 'Service', name: `Digital marketing in ${CITIES[k]}`, serviceType: 'Digital marketing', description: d, url,
+      provider: { '@id': SITE + '/#organization' }, areaServed: { '@type': 'City', name: CITIES[k], containedInPlace: { '@type': 'AdministrativeArea', name: 'British Columbia' } } });
+  }
+  if (!notFound) {
+    const qa = [...P[k]().matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)]
+      .map(m => [m[1], m[2]].map(s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim()));
+    if (qa.length) extra.push({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  }
   if (SERVICES.includes(k)) {
     extra.push({ '@type': 'Service', name: NAMES[k], serviceType: NAMES[k], description: d, url,
       provider: { '@id': SITE + '/#organization' },
@@ -80,12 +92,14 @@ function page(k, { notFound = false } = {}) {
   // Pre-render the page body.
   let body = P[k]();
   if (notFound) body = `<section style="padding:160px 0 120px"><div class="w"><h1>Page not found.</h1><p class="lead mut" style="margin-top:18px">The page you’re looking for has moved or doesn’t exist.</p><div class="bs" style="margin-top:28px"><a class="btn r" href="/">Go to the home page</a> <a class="btn o" href="/pricing">See pricing</a></div></div></section>`;
-  set(/<main id="m">[\s\S]*?<\/main>/, `<main id="m">${body}</main>`);
+  set(/<main id="m">[\s\S]*?<\/main>/, notFound ? `<main id="m">${body}</main>` : `<main id="m" data-k="${k}">${body}</main>`);
+  h = h.replace(`<script>${script}</script>`, `<script src="/${APP}"></script>`);
   return h;
 }
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT);
+fs.writeFileSync(path.join(OUT, APP), script);
 
 // Static files to publish (patches, build files and unused assets stay out).
 const copy = ['theme.css', 'motion.css', 'motion.js', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.jpg', 'robots.txt', 'site.webmanifest'];

@@ -26,9 +26,9 @@ html.rc-motion .hero>video,html.rc-motion .hero>img{transform:translate3d(0,var(
 html.rc-motion .hero::before{animation:rc-drift 18s ease-in-out infinite}
 html.rc-motion .hero h1{animation:none}
 .hero h1 .wd{display:inline-block}
-html.rc-motion .hero h1 .wd{opacity:0;transform:translate3d(0,.45em,0);animation:rc-word .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--w,0) * 70ms + .15s)}
+html.rc-motion .hero h1 .wd{opacity:0;transform:translate3d(0,.35em,0);animation:rc-word .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--w,0) * 35ms)}
 @keyframes rc-word{to{opacity:1;transform:none}}
-html.rc-motion .hero .lead,html.rc-motion .hero .bs{opacity:0;animation:rc-fade .9s ease forwards;animation-delay:.9s}
+html.rc-motion .hero .bs{opacity:0;animation:rc-fade .6s ease forwards;animation-delay:.3s}
 @keyframes rc-fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes rc-shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
 html.rc-motion main section h2 .l{background:linear-gradient(90deg,var(--glacier-dark),var(--red),var(--glacier-dark));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rc-shimmer 6s linear infinite}
@@ -178,3 +178,6 @@ form .btn[disabled]{opacity:.65;cursor:progress}
 }
 @media(max-width:520px){.bl-stage{height:520px}.bl-body{padding:18px 20px 22px}.bl-ctl{gap:10px}.bl-dots{gap:5px}.bl-dot{width:14px}.bl-dot.on{width:30px}.bl-arr{width:40px;height:40px;flex:0 0 auto}}
 @media(prefers-reduced-motion:reduce){.bl-card{transition:opacity .2s!important}.bl-card:not([data-p="0"]){opacity:0;pointer-events:none}.bl-card{transform:none!important}}
+
+/* Lighter motion on phones and tablets: no Ken Burns zoom, no drifting glow, no parallax */
+@media(max-width:860px),(hover:none){html.rc-motion .hero>video,html.rc-motion .hero>img{animation:none;transform:none}html.rc-motion .hero::before{animation:none;filter:none;opacity:.6}}
