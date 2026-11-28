@@ -129,3 +129,61 @@ footer{border-top:1px solid var(--line)}
   .home-service-grid .pc h3{font-size:clamp(18px,4.8vw,22px)}
   .home-service-grid .pc p{font-size:14px;line-height:1.4}
 }
+
+/* ---------- Blog ---------- */
+.rb-head{padding:clamp(56px,9vw,110px) 0 clamp(28px,4vw,40px)}
+.rb-head h1{margin-top:12px;font-size:clamp(40px,6.4vw,84px);line-height:1.02;letter-spacing:-.035em}
+.rb-head h1 .l{display:block}
+.rb-head .lead{margin-top:20px;max-width:38em}
+.rb-list{padding-top:0}
+.rb-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14px;color:var(--mut);margin:0}
+.rb-tag{padding:5px 12px;border-radius:999px;background:var(--ice);color:var(--red-ink);font-weight:600;font-size:12.5px;letter-spacing:.02em}
+.rb-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border-radius:var(--r);overflow:hidden;background:var(--card);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.rb-card:hover{transform:translateY(-5px);box-shadow:0 30px 50px -34px rgba(31,27,26,.55)}
+.rb-img{aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,var(--ice),var(--glacier))}
+.rb-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.rb-card:hover .rb-img img{transform:scale(1.04)}
+.rb-cb{padding:24px 26px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.rb-cb h3{font-size:clamp(20px,1.8vw,23px);line-height:1.2;letter-spacing:-.02em}
+.rb-cb>p:not(.rb-meta){font-size:16px;color:var(--mut);margin:0}
+.rb-more{margin-top:auto;font-weight:600;color:var(--red-ink)}
+.rb-feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--ink);color:#fff;margin-bottom:20px}
+.rb-feat .rb-img{aspect-ratio:auto;min-height:420px;position:relative}
+.rb-feat .rb-img img{position:absolute;inset:0}
+.rb-feat .rb-cb{padding:clamp(28px,4vw,48px);justify-content:center}
+.rb-feat h3{font-size:clamp(28px,3vw,40px);line-height:1.08;color:#fff}
+.rb-feat .rb-meta{color:var(--mut-on-dark)}
+.rb-feat .rb-tag{background:var(--red);color:#fff}
+.rb-feat .rb-cb>p:not(.rb-meta){color:var(--mut-on-dark);font-size:17px}
+.rb-feat .rb-more{color:#F3B9B2}
+.rb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.rb-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rb-ah{padding-top:clamp(36px,6vw,64px);max-width:min(980px,92vw)}
+.rb-crumbs{font-size:15px;color:var(--mut);margin-bottom:22px}
+.rb-crumbs a{color:inherit;text-decoration:none}.rb-crumbs a:hover{text-decoration:underline}
+.rb-ah h1{font-size:clamp(34px,5vw,62px);line-height:1.05;letter-spacing:-.035em;margin:18px 0 14px}
+.rb-by{color:var(--red-ink);font-weight:600;margin:0}
+.rb-hero{margin:clamp(28px,4vw,48px) auto}
+.rb-hero img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:32px;background:var(--card)}
+.rb-hero figcaption{font-size:13px;color:var(--mut);margin-top:10px;text-align:right}
+.rb-hero figcaption a{color:inherit}
+.rb-body{width:min(740px,92vw);margin:0 auto;padding-bottom:clamp(40px,6vw,64px)}
+.rb-body p,.rb-body li{font-size:18px;line-height:1.72}
+.rb-body p{margin:0 0 20px}
+.rb-body .rb-lead{font-size:clamp(20px,2vw,23px);line-height:1.55;font-weight:500;margin-bottom:32px}
+.rb-body h2{font-size:clamp(28px,3vw,36px);line-height:1.12;letter-spacing:-.03em;margin:44px 0 16px}
+.rb-body h3{font-size:21px;line-height:1.25;letter-spacing:-.015em;margin:30px 0 10px}
+.rb-body ul,.rb-body ol{margin:0 0 24px;padding-left:22px;display:grid;gap:9px}
+.rb-body ul{list-style:disc}.rb-body ol{list-style:decimal}
+.rb-body li::marker{color:var(--red);font-weight:700}
+.rb-body strong{font-weight:600}
+.rb-src{margin-top:48px;padding-top:26px;border-top:1px solid var(--line)}
+.rb-src h2{font-size:18px;margin:0 0 12px;letter-spacing:0}
+.rb-src ul{list-style:none;padding:0;gap:6px}
+.rb-src li{font-size:15px;line-height:1.5}
+.rb-src a{color:var(--mut)}
+.rb-moresec{padding-top:0}
+.rb-hrow{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.rb-hrow h2{font-size:clamp(30px,3.6vw,44px)}
+@media(max-width:860px){.rb-feat{grid-template-columns:minmax(0,1fr)}.rb-feat .rb-img{min-height:0;aspect-ratio:16/9}.rb-grid,.rb-g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rb-hero img{border-radius:22px}.rb-body p,.rb-body li{font-size:17px}}

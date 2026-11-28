@@ -13,13 +13,13 @@ const src = fs.readFileSync('index.html', 'utf8');
 // Pull the page templates (P), titles (T), descriptions (D) and routes (RT) out of the inline script.
 const script = [...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('const P='));
 const defs = script.slice(0, script.indexOf('const pathKey='));
-const { P, T, D, RT, I } = vm.runInNewContext(defs + ';({P,T,D,RT,I})', {
+const { P, T, D, RT, I, BP } = vm.runInNewContext(defs + ';({P,T,D,RT,I,BP})', {
   matchMedia: () => ({ matches: false }), document: {}, window: {}, location: { hash: '', pathname: '/' }, navigator: {},
 });
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const title = k => k === 'home' ? 'Digital Marketing in Vancouver, Whistler & Squamish | Red Chair Marketing' : `${T[k]} | Red Chair Marketing`;
-const NAMES = { seo: 'SEO', website: 'Website development', social: 'Social media management', ecommerce: 'E-commerce management', content: 'Content creation', merchandise: 'Merchandise', work: 'Our work', about: 'About us', pricing: 'Pricing' };
+const NAMES = { seo: 'SEO', website: 'Website development', social: 'Social media management', ecommerce: 'E-commerce management', content: 'Content creation', merchandise: 'Merchandise', work: 'Our work', about: 'About us', pricing: 'Pricing', blog: 'Blog' };
 const SERVICES = ['seo', 'website', 'social', 'ecommerce', 'content', 'merchandise'];
 
 function page(k, { notFound = false } = {}) {
@@ -40,12 +40,29 @@ function page(k, { notFound = false } = {}) {
 
   // Extra structured data per page: breadcrumbs, plus a Service entry on service pages.
   const extra = [];
-  if (k !== 'home' && !notFound) {
+  const post = BP && BP[k];
+  if (k !== 'home' && !notFound && post) {
+    const img = `https://images.unsplash.com/${post.img}?w=1200&h=630&fit=crop&auto=format&q=80`;
+    const pub = post.date + 'T09:00:00-07:00';
+    extra.push({ '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: SITE + '/blog' },
+      { '@type': 'ListItem', position: 3, name: post.short, item: url }] });
+    extra.push({ '@type': 'BlogPosting', '@id': url + '#article', headline: post.title, description: d, image: img, datePublished: pub, dateModified: pub,
+      author: { '@type': 'Organization', name: 'Red Chair Marketing team', url: SITE + '/about' }, publisher: { '@id': SITE + '/#organization' },
+      mainEntityOfPage: url, articleSection: post.tag, inLanguage: 'en-CA' });
+    set(/<meta property="og:type" content="[^"]*">/, '<meta property="og:type" content="article">');
+    set(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${esc(img)}">`);
+    set(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${esc(img)}">`);
+    set(/<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${esc(post.alt)}">`);
+    h = h.replace('</head>', `<meta property="article:published_time" content="${pub}">\n<meta property="article:section" content="${esc(post.tag)}">\n<link rel="preconnect" href="https://images.unsplash.com" crossorigin>\n</head>`);
+  } else if (k !== 'home' && !notFound) {
     extra.push({ '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
       { '@type': 'ListItem', position: 2, name: NAMES[k], item: url }] });
-    extra.push({ '@type': 'WebPage', '@id': url + '#webpage', url, name: t, description: d, isPartOf: { '@id': SITE + '/#website' }, inLanguage: 'en-CA' });
+    extra.push({ '@type': k === 'blog' ? 'Blog' : 'WebPage', '@id': url + '#webpage', url, name: t, description: d, isPartOf: { '@id': SITE + '/#website' }, inLanguage: 'en-CA' });
   }
+  if (k === 'blog' || post) h = h.replace('</head>', `<link rel="alternate" type="application/rss+xml" title="Red Chair Marketing blog" href="${SITE}/blog/feed.xml">\n</head>`);
   if (SERVICES.includes(k)) {
     extra.push({ '@type': 'Service', name: NAMES[k], serviceType: NAMES[k], description: d, url,
       provider: { '@id': SITE + '/#organization' },
@@ -76,16 +93,21 @@ for (const f of copy) if (fs.existsSync(f)) fs.copyFileSync(f, path.join(OUT, f)
 if (fs.existsSync('assets')) fs.cpSync('assets', path.join(OUT, 'assets'), { recursive: true, filter: p => !p.includes(path.join('assets', 'globe')) });
 
 for (const k of Object.keys(RT)) {
-  const file = k === 'home' ? 'index.html' : RT[k].slice(1) + '.html';
+  const file = k === 'home' ? 'index.html' : k === 'blog' ? 'blog/index.html' : RT[k].slice(1) + '.html';
+  fs.mkdirSync(path.dirname(path.join(OUT, file)), { recursive: true });
   fs.writeFileSync(path.join(OUT, file), page(k));
 }
 fs.writeFileSync(path.join(OUT, '404.html'), page('home', { notFound: true }));
 
 const today = new Date().toISOString().slice(0, 10);
-const pri = k => k === 'home' ? '1.0' : SERVICES.includes(k) || k === 'pricing' ? '0.8' : '0.6';
+const pri = k => k === 'home' ? '1.0' : SERVICES.includes(k) || k === 'pricing' ? '0.8' : BP[k] ? '0.7' : '0.6';
+const latest = Object.values(BP).map(p => p.date).sort().pop();
+const lastmod = k => BP[k] ? BP[k].date : k === 'blog' ? latest : today;
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${Object.keys(RT).map(k => `  <url><loc>${SITE}${RT[k]}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>${pri(k)}</priority></url>`).join('\n')}
+${Object.keys(RT).map(k => `  <url><loc>${SITE}${RT[k]}</loc><lastmod>${lastmod(k)}</lastmod><changefreq>monthly</changefreq><priority>${pri(k)}</priority></url>`).join('\n')}
 </urlset>
 `);
+const rss = Object.entries(BP).sort((a, b) => b[1].date.localeCompare(a[1].date)).map(([k, p]) => `<item><title>${esc(p.title)}</title><link>${SITE}${RT[k]}</link><guid>${SITE}${RT[k]}</guid><pubDate>${new Date(p.date + 'T09:00:00-07:00').toUTCString()}</pubDate><category>${esc(p.tag)}</category><description>${esc(p.excerpt)}</description></item>`).join('');
+fs.writeFileSync(path.join(OUT, 'blog', 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Red Chair Marketing blog</title><link>${SITE}/blog</link><description>Marketing insights for small businesses in Vancouver, Whistler and Squamish.</description><language>en-ca</language>${rss}</channel></rss>\n`);
 console.log('Built', Object.keys(RT).length, 'pages + 404 into', OUT);
