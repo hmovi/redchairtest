@@ -201,3 +201,6 @@ footer{border-top:1px solid var(--line)}
 .city-go{margin-top:auto;padding-top:16px;font-weight:600;color:var(--red-ink)}
 .city-svc .city-link{background:var(--bg)}
 .local-sec .city-link{background:var(--card)}
+
+/* Solid header once the page scrolls, so headings never ghost through it */
+header.scrolled{background:var(--bg);border-bottom-color:var(--line)}
