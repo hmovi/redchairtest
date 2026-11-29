@@ -206,3 +206,6 @@ footer{border-top:1px solid var(--line)}
 header.scrolled{background:var(--bg);border-bottom-color:var(--line)}
 /* Article headers are not the site header: keep them in normal flow */
 header.rb-ah,header.rb-ah.scrolled{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;box-shadow:none}
+
+/* Blog: legal/general-information note */
+.rb-note{font-size:15px!important;padding:16px 20px;border-radius:16px;background:var(--card);color:var(--mut)}
