@@ -209,3 +209,27 @@ header.rb-ah,header.rb-ah.scrolled{position:static;z-index:auto;background:none;
 
 /* Blog: legal/general-information note */
 .rb-note{font-size:15px!important;padding:16px 20px;border-radius:16px;background:var(--card);color:var(--mut)}
+
+/* Social media management: home card + social page (2026-12) */
+.smm-sec{padding-top:0}
+.smm-card{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:stretch;padding:clamp(24px,4vw,48px);border-radius:32px;background:var(--card);border:1px solid var(--line)}
+.smm-copy .ck{margin-top:20px}
+.smm-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.smm-price{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:clamp(24px,3vw,36px);border-radius:24px;background:var(--red);color:#fff;position:relative;overflow:hidden}
+.smm-price::after{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.1)}
+.smm-from{text-transform:uppercase;letter-spacing:.16em;font-size:13px;font-weight:600;opacity:.85}
+.smm-price b{font-size:clamp(56px,7vw,84px);line-height:1;letter-spacing:-.04em}
+.smm-per{font-weight:600;font-size:18px}
+.smm-price p{margin:16px 0 20px;opacity:.92;font-size:16px}
+.smm-price .btn{align-self:flex-start;background:#fff;color:#1F1B1A}
+.smm-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.smm-pane{padding:clamp(24px,4vw,44px);border-radius:28px;background:var(--card);border:1px solid var(--line)}
+.smm-pane.dark{background:#1F1B1A;color:#F5ECE9;border-color:#1F1B1A}
+.smm-pane.dark .lead{color:#E8D3CE}
+.smm-pane .ck{margin-top:22px}
+.smm-num{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--red);color:#fff;font-weight:700;margin-bottom:18px}
+.smm-ic{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--card);font-size:26px;margin-bottom:14px}
+.smm-fmt{transition:transform .3s,box-shadow .3s}
+.smm-fmt:hover{transform:translateY(-5px);box-shadow:0 24px 50px -30px rgba(31,27,26,.35)}
+@media (max-width:860px){.smm-card,.smm-two{grid-template-columns:1fr}}
+#smm-pricing .chip{align-self:flex-start;width:auto;display:inline-flex}
