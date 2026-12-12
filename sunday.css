@@ -130,7 +130,7 @@ main>.hero+section[style*="background"]{border-radius:48px 48px 0 0}
 @media(max-width:700px){
   .hero.sky{min-height:760px}
   .sky-lift{top:36%;height:30%}
-  .sky-mtns{height:60%}
+  .sky-mtns{height:60%;width:250%!important;left:0!important}
   .sky-top{padding-top:112px!important}
   .sky-bot{padding-bottom:84px!important}
   .btn.talk small{display:none}
@@ -262,3 +262,6 @@ footer{padding-bottom:104px}
   .rc-body{padding:14px 16px 18px}
   .reel-stage{height:calc(var(--rc-w,250px) * 1.25 + 180px)}
 }
+
+/* Peak 2 Peak gondola: hidden when the visitor prefers reduced motion */
+@media (prefers-reduced-motion:reduce){.p2p-cab{display:none}}
