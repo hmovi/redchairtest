@@ -1,0 +1,224 @@
+/* Red Chair Marketing: "Sunday" theme.
+   Cream paper, navy ink, butter-yellow highlights, mono labels, a floating pill nav
+   and a sheet that slides up over the hero. Loads after theme.css and motion.css,
+   so it only overrides the look; content and behaviour stay the same. */
+
+/* ---------- Palette: one light world ---------- */
+:root,
+:root:not([data-theme=dark]):not([data-x]),
+:root[data-theme=dark]{
+  color-scheme:light;
+  --bg:#FEF9F3;            /* paper */
+  --paper2:#FFFEFD;        /* card */
+  --ink:#1B2233;           /* navy ink */
+  --mut:#5A5F6B;
+  --line:#E6D7C0;
+  --card:#FBF2E4;          /* warm band (used by section backgrounds) */
+  --ice:#F9EDDA;           /* hover and active tint */
+  --butter:#FEBD57;
+  --butter-soft:#FFE3B0;
+  --night:#121826;
+  --forest:#1B2233;        /* primary buttons are navy */
+  --forest-deep:#0B1222;
+  --glacier:#E6D7C0;
+  --glacier-dark:#5A5F6B;
+  --gold:#FEBD57;
+  --gold-ink:#8A5A12;
+  --red:#D23A2C;           /* Red Chair red, used sparingly */
+  --red-dark:#B42D21;
+  --red-ink:#C2362A;
+  --mut-on-dark:#C9CCD4;
+  --r:24px;
+  --f-display:"Figtree",-apple-system,"Segoe UI",sans-serif;
+  --f-body:"Figtree",-apple-system,"Segoe UI",sans-serif;
+  --f-serif:"Fraunces",Georgia,serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- Base and type ---------- */
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-body)}
+h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.04em;text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(40px,6.2vw,76px);line-height:1.02}
+h2{font-size:clamp(30px,4vw,50px);line-height:1.06}
+h3{font-family:var(--f-serif);font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.l,html.rc-motion main section h2 .l{font-weight:700;color:var(--red-ink);background:none;-webkit-background-clip:border-box;background-clip:border-box;animation:none}
+.lead{color:var(--mut)}
+.mut{color:var(--mut)}
+::selection{background:var(--butter);color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn,.tag,input,select,textarea,button{font-family:var(--f-body)}
+.eyebrow{font:500 13px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.09em;color:var(--ink);margin:0}
+
+/* ---------- Floating pill header ---------- */
+body>header,body>header.scrolled{position:fixed;inset:calc(env(safe-area-inset-top,0px) + 12px) 0 auto 0;z-index:60;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+body>header .nav,body>header.scrolled .nav{pointer-events:auto;height:58px;max-width:1200px;margin:0 auto;padding:0 8px 0 22px;width:calc(100% - 24px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:999px;box-shadow:0 10px 30px -18px rgba(27,34,51,.45);transition:box-shadow .3s var(--ease)}
+body>header.scrolled .nav{box-shadow:0 14px 34px -16px rgba(27,34,51,.5)}
+.logo{font-size:24px}
+.logo b{color:var(--red);font-weight:800;letter-spacing:-.04em}
+.logo i{color:var(--ink);font-weight:500}
+.logo small{color:var(--mut);font-family:var(--f-mono);font-weight:500;letter-spacing:.24em;font-size:9px}
+nav a,.dd>button{font-weight:500;color:var(--ink);font-family:var(--f-body)}
+nav a:hover,.dd>button:hover,nav a.on{background:var(--ice)}
+.dd .m{background:var(--paper2);border-color:var(--line);border-radius:20px;box-shadow:0 24px 48px -24px rgba(27,34,51,.35)}
+.nav-cta{margin-left:6px}
+.btn.nav-cta{padding:11px 18px;font-size:14px}
+.arr{display:inline-block;transition:transform .25s var(--ease)}
+.btn:hover .arr{transform:translateX(3px)}
+@media(max-width:900px){
+  body>header .nav{padding:0 6px 0 18px}
+  nav{inset:calc(82px + env(safe-area-inset-top,0px)) 12px auto 12px!important;bottom:auto!important;max-height:calc(100vh - 100px);border-radius:28px;border:1px solid var(--line);background:var(--paper2)!important;box-shadow:0 30px 60px -30px rgba(27,34,51,.5)}
+  .nav-cta{margin:10px 0 0}
+}
+/* Pages that start without a hero clear the floating header */
+main>section:first-child:not(.hero),main>header:first-child{padding-top:calc(clamp(56px,9vw,110px) + 72px)}
+
+/* ---------- Buttons: navy pills with an arrow ---------- */
+.btn{background:var(--ink);color:var(--bg);font-weight:700;font-family:var(--f-display);border-radius:999px;padding:14px 24px;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.btn:hover{background:var(--forest-deep);color:var(--bg);transform:translateY(-2px)}
+.btn.r{background:var(--ink);color:var(--bg)}
+.btn.r:hover{background:var(--forest-deep);color:var(--bg)}
+.btn.o,.btn.o[style]{background:var(--paper2)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--line)!important}
+.btn.o:hover{background:var(--ice)!important;color:var(--ink)!important}
+
+/* ---------- Photo heroes on inner pages ---------- */
+.hero{min-height:64vh}
+.hero .w{padding-top:150px;padding-bottom:110px}
+.hero::after{background:linear-gradient(180deg,rgba(18,24,38,.18) 0%,rgba(18,24,38,.28) 45%,rgba(18,24,38,.78) 100%)}
+.hero::before{display:none}
+.hero h1,.hero .l{color:#FEF9F3}
+.hero .l{color:var(--butter)}
+.hero .lead{color:#EDE6DC}
+.hero h1,.hero p{text-shadow:0 2px 24px rgba(12,16,28,.35)}
+/* The sheet: whatever follows a hero slides up over it with rounded corners */
+main>.hero+section,main>.hero+*{position:relative;z-index:3;margin-top:-48px;border-radius:48px 48px 0 0;background:var(--bg)}
+main>.hero+section[style*="background"]{border-radius:48px 48px 0 0}
+
+/* ---------- Home: illustrated Sea to Sky hero ---------- */
+.hero.sky{min-height:max(720px,min(100svh,980px));display:grid;grid-template-rows:auto 1fr auto;align-items:start;padding:0;color:var(--ink);background:linear-gradient(180deg,#5FA7E3 0%,#8CC3EC 38%,#CFE6F6 64%,#EAF4FA 100%);overflow:hidden}
+.hero.sky::after,.hero.sky::before{display:none}
+.sky-art{position:absolute;inset:0;z-index:0;pointer-events:none}
+.sky-art svg{position:absolute;left:0;width:100%}
+.sky-clouds{top:0;height:72%}
+.sky-lift{top:34%;height:40%}
+.sky-mtns{bottom:0;height:62%}
+.sky-shade{position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,rgba(18,40,33,0),rgba(18,40,33,.55))}
+.sky-grain{position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero.sky .w{position:relative;z-index:2;padding:0 20px;text-align:center}
+.sky-top{padding-top:132px!important}
+.hero.sky h1{color:var(--ink);text-shadow:none;max-width:18ch;margin:0 auto;font-size:clamp(40px,6vw,74px)}
+.hero.sky h1 .l{color:#1B2233;opacity:.62;font-weight:700}
+.sky-bot{grid-row:3;padding-bottom:84px!important}
+.hero.sky .lead{color:#F4F1EA;margin:0 auto 26px;max-width:44em;font-size:clamp(16px,1.5vw,19px);text-shadow:0 1px 14px rgba(10,24,20,.55)}
+.hero.sky .bs{justify-content:center}
+.btn.talk{background:var(--paper2);color:var(--ink);padding:8px 8px 8px 24px;gap:12px;box-shadow:0 12px 30px -14px rgba(10,20,30,.6)}
+.btn.talk:hover{background:#fff;color:var(--ink)}
+.btn.talk small{font:500 13px var(--f-body);color:var(--mut);border-left:1px solid var(--line);padding:8px 14px 8px 12px}
+.hero.sky .btn.o,.hero.sky .btn.o[style]{background:rgba(254,249,243,.16)!important;color:#FEF9F3!important;box-shadow:inset 0 0 0 1.5px rgba(254,249,243,.7)!important;backdrop-filter:blur(6px)}
+.hero.sky .btn.o:hover{background:rgba(254,249,243,.28)!important}
+/* chairlift motion: a slow glide along the cable and a gentle swing */
+.chair .swing{transform-box:fill-box;transform-origin:50% 0;animation:sky-swing 5.5s ease-in-out infinite}
+.c-far .swing{animation-duration:6.5s;animation-delay:-2s}
+.c-near .swing{animation-duration:4.8s;animation-delay:-1s}
+.sky-lift{animation:sky-glide 22s ease-in-out infinite alternate}
+.cl1,.cl3{animation:sky-drift 38s ease-in-out infinite alternate}
+.cl2,.cl4{animation:sky-drift 46s ease-in-out infinite alternate-reverse}
+@keyframes sky-swing{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+@keyframes sky-glide{from{transform:translate3d(-18px,-2px,0)}to{transform:translate3d(18px,2px,0)}}
+@keyframes sky-drift{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+@media(max-width:700px){
+  .hero.sky{min-height:760px}
+  .sky-lift{top:36%;height:30%}
+  .sky-mtns{height:60%}
+  .sky-top{padding-top:112px!important}
+  .sky-bot{padding-bottom:84px!important}
+  .btn.talk small{display:none}
+  .hero.sky .lead{font-size:15.5px}
+  .sky-bot::before{content:"";position:absolute;z-index:-1;inset:-40px 0 0 0;background:linear-gradient(180deg,rgba(34,70,58,0) 0,rgba(36,73,61,.92) 56px,#1d3c32 100%)}
+  .sky-lift{top:33%!important}
+  .btn.talk{padding:14px 24px}
+}
+
+/* ---------- Surfaces: cards, tiles, bands ---------- */
+section[style*="var(--card)"]{background:var(--card)!important}
+.card{background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);box-shadow:none}
+section[style*="var(--card)"] .card{background:var(--paper2)}
+.card.work-card:hover{box-shadow:0 26px 46px -32px rgba(27,34,51,.5)}
+.pc{border-radius:var(--r);background:var(--night)}
+.pc::after{background:linear-gradient(transparent 40%,rgba(18,24,38,.78))}
+.pc h3{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em}
+.split>img,.split>.ph,.about-founder img{border-radius:var(--r)}
+.chip{background:var(--butter);color:var(--ink);font-family:var(--f-mono);font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+ul.ck li::before{border-color:var(--red)}
+summary{font-family:var(--f-display)}
+summary::after{color:var(--ink)}
+details{border-bottom-color:var(--line)}
+.tag{border-color:var(--line);font-family:var(--f-body)}
+.tag.on,.tag:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Numbered steps become butter-yellow process cards */
+.steps .card{background:var(--butter);border:0;padding-top:70px}
+.steps .card:nth-child(2n){background:var(--butter-soft)}
+.steps .card::before,.steps .card:nth-child(3n+2)::before,.steps .card:nth-child(3n)::before{content:"0" counter(s);font:500 14px var(--f-mono);letter-spacing:.08em;color:var(--ink);top:28px;left:30px}
+.steps .card h3{color:var(--ink)}
+.steps .card .mut{color:#3A3F4B}
+
+/* Social media price card */
+.smm-card{background:var(--paper2);border-color:var(--line);border-radius:32px}
+.smm-price{background:var(--butter);color:var(--ink)}
+.smm-price::after{background:rgba(255,255,255,.35)}
+.smm-from{font-family:var(--f-mono);font-weight:500;letter-spacing:.09em;opacity:1}
+.smm-price b{font-family:var(--f-display)}
+.smm-price .btn{background:var(--ink);color:var(--bg)}
+.smm-num{background:var(--butter);color:var(--ink);font-family:var(--f-mono);font-weight:500}
+.smm-pane.dark{background:var(--ink);border-color:var(--ink)}
+
+/* Pricing */
+.pk{background:var(--paper2);border-radius:var(--r)}
+.pk.f{background:var(--butter);color:var(--ink);border:0}
+.pk.f .mut{color:#3A3F4B}
+.pk.f .btn{background:var(--ink);color:var(--bg)}
+.price{font-family:var(--f-display)}
+
+/* Call-to-action band: navy, butter highlight */
+.band{background:var(--ink);color:var(--bg);border:0;border-radius:40px;box-shadow:none}
+.band::after{background:var(--butter);opacity:.9;border-radius:50%;width:200px;right:-60px;bottom:-60px}
+.band h2{color:var(--bg)}
+.band .l{color:var(--butter)}
+.band .mut{color:var(--mut-on-dark)}
+.band .btn.r,.band .btn{background:var(--butter);color:var(--ink)}
+.band .btn.r:hover,.band .btn:hover{background:#FFD08A;color:var(--ink)}
+.band input,.band select,.band textarea{background:rgba(254,249,243,.08);color:var(--bg);border-color:rgba(254,249,243,.35)}
+
+/* Blog */
+.rb-tag{background:var(--butter-soft);color:var(--ink);font-family:var(--f-mono);font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px}
+.rb-card{background:var(--paper2);border:1px solid var(--line)}
+.rb-feat{background:var(--ink)}
+.rb-feat .rb-tag{background:var(--butter);color:var(--ink)}
+.rb-feat .rb-more{color:var(--butter)}
+.rb-more,.city-go,.rb-by{color:var(--ink)}
+.rb-cb h3,.rb-feat h3{font-family:var(--f-serif);font-weight:600}
+.rb-body li::marker{color:var(--red)}
+
+/* ---------- Footer: dark night ---------- */
+footer{background:var(--night);color:#E7E3DC;border-top:0;margin-top:0;padding:72px 0 44px}
+footer .logo i{color:#FEF9F3}
+footer .logo small{color:#9AA0AD}
+footer .mut{color:#9AA0AD!important}
+footer h3{font:500 12px/1.3 var(--f-mono)!important;text-transform:uppercase;letter-spacing:.1em;color:#FEF9F3;margin-bottom:14px!important}
+.fg a{color:#C9CCD4}
+.fg a:hover{color:var(--butter)}
+.sol{border-top-color:rgba(255,255,255,.1)}
+.sol span:last-child{background:#FEF9F3}
+.fb{border-top-color:rgba(255,255,255,.1)}
+footer .in-link{color:#FEF9F3}
+footer .in-link svg{fill:currentColor}
+
+/* ---------- Floating "Book a free call" chip ---------- */
+.float-chip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;gap:8px;padding:8px 18px 8px 10px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font:700 14px var(--f-display);box-shadow:0 16px 36px -14px rgba(18,24,38,.7);transition:transform .3s var(--ease),background .3s}
+.float-chip:hover{transform:translateY(-3px);background:var(--forest-deep)}
+.float-chip svg{background:#2D3650;border-radius:50%;padding:3px}
+@media(max-width:480px){.float-chip span{display:none}.float-chip{padding:9px}}
+footer .logo{display:inline-flex}
+footer{padding-bottom:104px}

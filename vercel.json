@@ -52,7 +52,7 @@
       ]
     },
     {
-      "source": "/(theme.css|motion.css|motion.js)",
+      "source": "/(theme.css|motion.css|motion.js|sunday.css)",
       "headers": [
         {
           "key": "Cache-Control",

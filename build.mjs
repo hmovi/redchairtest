@@ -102,7 +102,7 @@ fs.mkdirSync(OUT);
 fs.writeFileSync(path.join(OUT, APP), script);
 
 // Static files to publish (patches, build files and unused assets stay out).
-const copy = ['theme.css', 'motion.css', 'motion.js', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.jpg', 'robots.txt', 'site.webmanifest'];
+const copy = ['theme.css', 'motion.css', 'sunday.css', 'motion.js', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.jpg', 'robots.txt', 'site.webmanifest'];
 for (const f of copy) if (fs.existsSync(f)) fs.copyFileSync(f, path.join(OUT, f));
 if (fs.existsSync('assets')) fs.cpSync('assets', path.join(OUT, 'assets'), { recursive: true, filter: p => !p.includes(path.join('assets', 'globe')) });
 
