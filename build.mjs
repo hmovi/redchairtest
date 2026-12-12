@@ -14,13 +14,13 @@ const src = fs.readFileSync('index.html', 'utf8');
 // Pull the page templates (P), titles (T), descriptions (D) and routes (RT) out of the inline script.
 const script = [...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('const P='));
 const defs = script.slice(0, script.indexOf('const pathKey='));
-const { P, T, D, RT, I, BP } = vm.runInNewContext(defs + ';({P,T,D,RT,I,BP})', {
+const { P, T, D, RT, I, BP, fullT } = vm.runInNewContext(defs + ';({P,T,D,RT,I,BP,fullT})', {
   matchMedia: () => ({ matches: false }), document: {}, window: {}, location: { hash: '', pathname: '/' }, navigator: {},
 });
 
 const APP = 'app.' + crypto.createHash('sha1').update(script).digest('hex').slice(0, 10) + '.js';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const title = k => k === 'home' ? 'Digital Marketing in Vancouver, Whistler & Squamish | Red Chair Marketing' : `${T[k]} | Red Chair Marketing`;
+const title = k => fullT(k);
 const NAMES = { seo: 'SEO', website: 'Website development', social: 'Social media management', ecommerce: 'E-commerce management', content: 'Content creation', merchandise: 'Merchandise', work: 'Our work', about: 'About us', pricing: 'Pricing', blog: 'Blog', whistler: 'Whistler', squamish: 'Squamish', vancouver: 'Vancouver' };
 const CITIES = { whistler: 'Whistler', squamish: 'Squamish', vancouver: 'Vancouver' };
 const SERVICES = ['seo', 'website', 'social', 'ecommerce', 'content', 'merchandise'];
@@ -102,7 +102,7 @@ fs.mkdirSync(OUT);
 fs.writeFileSync(path.join(OUT, APP), script);
 
 // Static files to publish (patches, build files and unused assets stay out).
-const copy = ['theme.css', 'motion.css', 'sunday.css', 'motion.js', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.jpg', 'robots.txt', 'site.webmanifest'];
+const copy = ['theme.css', 'motion.css', 'sunday.css', 'motion.js', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.jpg', 'robots.txt', 'llms.txt', 'site.webmanifest'];
 for (const f of copy) if (fs.existsSync(f)) fs.copyFileSync(f, path.join(OUT, f));
 if (fs.existsSync('assets')) fs.cpSync('assets', path.join(OUT, 'assets'), { recursive: true, filter: p => !p.includes(path.join('assets', 'globe')) });
 
