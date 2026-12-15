@@ -1,0 +1,64 @@
+/* Self-hosted fonts (replaces Google Fonts) */
+@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(/assets/fonts/figtree-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(/assets/fonts/figtree-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces-latin-ext-opsz-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/assets/fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Cookie consent: Red Chair "Sunday" look (cream paper, navy ink, butter highlights, mono labels) */
+.ck-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:9000;max-width:980px;margin-inline:auto;background:var(--night,#121826);color:#FEF9F3;border-radius:var(--r,24px);padding:20px 24px;display:grid;grid-template-columns:1fr auto;gap:14px 24px;align-items:center;box-shadow:0 18px 50px rgba(11,18,34,.35)}
+.ck-banner[hidden],.ck-overlay[hidden]{display:none}
+.ck-text b{font:500 12px/1.3 var(--f-mono,monospace);text-transform:uppercase;letter-spacing:.1em;color:var(--butter,#FEBD57)}
+.ck-text p{font-size:15px;color:#C9CCD4;margin-top:8px;line-height:1.5}
+.ck-banner a{color:#FEF9F3;text-decoration:underline}
+.ck-actions{display:flex;flex-wrap:wrap;gap:10px}
+.ck-btn{font:700 15px/1 var(--f-display,inherit);padding:13px 22px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+.ck-banner .ck-btn:hover{background:var(--butter,#FEBD57);color:#121826;border-color:var(--butter,#FEBD57)}
+.ck-btn:focus-visible,.ck-x:focus-visible,.ck-sw input:focus-visible+span{outline:2px solid var(--butter,#FEBD57);outline-offset:3px}
+.ck-overlay{position:fixed;inset:0;z-index:9100;background:rgba(18,24,38,.6);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.ck-modal{position:relative;background:var(--bg,#FEF9F3);color:var(--ink,#1B2233);border-radius:var(--r,24px);padding:clamp(24px,4vw,38px);max-width:600px;width:100%;max-height:calc(100dvh - 32px);overflow-y:auto;outline:none;border:1px solid var(--line,#E6D7C0)}
+.ck-modal h2{font-size:clamp(26px,4vw,32px);margin-bottom:8px}
+.ck-modal .ck-actions{margin-top:24px}
+.ck-modal .ck-btn{color:var(--ink,#1B2233)}
+.ck-modal .ck-btn:hover{background:var(--butter-soft,#FFE3B0);border-color:var(--ink,#1B2233)}
+.ck-modal .ck-btn[data-ck=save]{background:var(--ink,#1B2233);color:var(--bg,#FEF9F3)}
+.ck-modal .ck-btn[data-ck=save]:hover{background:var(--forest-deep,#0B1222);color:#fff}
+.ck-modal .ck-btn:focus-visible,.ck-modal .ck-x:focus-visible,.ck-modal .ck-sw input:focus-visible+span{outline-color:var(--red,#D23A2C)}
+.ck-intro{font-size:16px;color:var(--mut,#5A5F6B);margin-bottom:12px}
+.ck-note{background:var(--butter-soft,#FFE3B0);border-radius:16px;padding:12px 16px;margin-bottom:12px;font-size:15px}
+.ck-x{position:absolute;top:14px;right:16px;font-size:30px;line-height:1;background:none;border:0;cursor:pointer;color:inherit;width:38px;height:38px}
+.ck-row{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line,#E6D7C0)}
+.ck-row b{font:500 13px/1.3 var(--f-mono,monospace);text-transform:uppercase;letter-spacing:.08em}
+.ck-row p{font-size:15px;color:var(--mut,#5A5F6B);margin-top:6px;line-height:1.45}
+.ck-sw{position:relative;flex:none;width:52px;height:30px}
+.ck-sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ck-sw span{position:absolute;inset:0;border-radius:999px;background:#D9CDB8;transition:background .2s;pointer-events:none}
+.ck-sw span::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.ck-sw input:checked+span{background:var(--ink,#1B2233)}
+.ck-sw input:checked+span::after{transform:translateX(22px)}
+.ck-sw input:disabled{cursor:not-allowed}
+.ck-sw input:disabled+span{opacity:.55}
+.ck-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ck-lock{overflow:hidden}
+.ck-link{background:none;border:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;padding:0}
+footer .fb .ck-links{font-size:14px;color:#9AA0AD}
+footer .fb .ck-links a,footer .fb .ck-links .ck-link{color:#FEF9F3;font-size:14px}
+.float-chip{transition:transform .25s,bottom .25s}
+/* Live-preview permission button */
+#mon-allow{margin-top:14px}
+@media (max-width:760px){.ck-banner{grid-template-columns:1fr;left:10px;right:10px;bottom:10px;border-radius:20px}.ck-actions .ck-btn{flex:1 1 auto}}
+
+/* Policy pages */
+.policy{max-width:820px}
+.policy h2{font-size:clamp(22px,3vw,28px);margin:38px 0 10px}
+.policy p,.policy li{max-width:700px}
+.policy p+p{margin-top:12px}
+.policy ul{padding-left:20px;display:grid;gap:8px}
+.policy a{text-decoration:underline}
+.policy-date{font:500 13px/1.3 var(--f-mono,monospace);text-transform:uppercase;letter-spacing:.09em;color:var(--mut);margin-top:14px}
+.tbl-wrap{overflow-x:auto;margin-top:16px}
+.policy table{border-collapse:collapse;width:100%;font-size:16px;min-width:580px}
+.policy th,.policy td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+.policy th{background:var(--card);font:500 12px/1.3 var(--f-mono,monospace);text-transform:uppercase;letter-spacing:.08em}
+.policy code{font:500 .88em var(--f-mono,monospace);background:var(--card);padding:2px 6px;border-radius:6px}

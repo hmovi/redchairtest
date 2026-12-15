@@ -21,7 +21,7 @@ const { P, T, D, RT, I, BP, fullT } = vm.runInNewContext(defs + ';({P,T,D,RT,I,B
 const APP = 'app.' + crypto.createHash('sha1').update(script).digest('hex').slice(0, 10) + '.js';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const title = k => fullT(k);
-const NAMES = { seo: 'SEO', website: 'Website development', social: 'Social media management', ecommerce: 'E-commerce management', content: 'Content creation', merchandise: 'Merchandise', work: 'Our work', about: 'About us', pricing: 'Pricing', blog: 'Blog', whistler: 'Whistler', squamish: 'Squamish', vancouver: 'Vancouver' };
+const NAMES = { seo: 'SEO', website: 'Website development', social: 'Social media management', ecommerce: 'E-commerce management', content: 'Content creation', merchandise: 'Merchandise', work: 'Our work', about: 'About us', pricing: 'Pricing', blog: 'Blog', privacy: 'Privacy policy', cookies: 'Cookie policy', whistler: 'Whistler', squamish: 'Squamish', vancouver: 'Vancouver' };
 const CITIES = { whistler: 'Whistler', squamish: 'Squamish', vancouver: 'Vancouver' };
 const SERVICES = ['seo', 'website', 'social', 'ecommerce', 'content', 'merchandise'];
 
@@ -102,7 +102,7 @@ fs.mkdirSync(OUT);
 fs.writeFileSync(path.join(OUT, APP), script);
 
 // Static files to publish (patches, build files and unused assets stay out).
-const copy = ['theme.css', 'motion.css', 'sunday.css', 'motion.js', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.jpg', 'robots.txt', 'llms.txt', 'site.webmanifest'];
+const copy = ['theme.css', 'motion.css', 'sunday.css', 'consent.css', 'consent.js', 'motion.js', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.jpg', 'robots.txt', 'llms.txt', 'site.webmanifest'];
 for (const f of copy) if (fs.existsSync(f)) fs.copyFileSync(f, path.join(OUT, f));
 if (fs.existsSync('assets')) fs.cpSync('assets', path.join(OUT, 'assets'), { recursive: true, filter: p => !p.includes(path.join('assets', 'globe')) });
 
@@ -114,7 +114,7 @@ for (const k of Object.keys(RT)) {
 fs.writeFileSync(path.join(OUT, '404.html'), page('home', { notFound: true }));
 
 const today = new Date().toISOString().slice(0, 10);
-const pri = k => k === 'home' ? '1.0' : SERVICES.includes(k) || k === 'pricing' ? '0.8' : BP[k] ? '0.7' : '0.6';
+const pri = k => k === 'privacy' || k === 'cookies' ? '0.3' : k === 'home' ? '1.0' : SERVICES.includes(k) || k === 'pricing' ? '0.8' : BP[k] ? '0.7' : '0.6';
 const latest = Object.values(BP).map(p => p.date).sort().pop();
 const lastmod = k => BP[k] ? BP[k].date : k === 'blog' ? latest : today;
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>

@@ -48,5 +48,7 @@ Key facts:
 
 ## Optional
 
+- [Privacy policy](https://www.redchairmarketing.ca/privacy)
+- [Cookie policy](https://www.redchairmarketing.ca/cookies)
 - [Sitemap](https://www.redchairmarketing.ca/sitemap.xml)
 - [Blog RSS feed](https://www.redchairmarketing.ca/blog/feed.xml)
