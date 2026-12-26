@@ -14,7 +14,7 @@ const src = fs.readFileSync('index.html', 'utf8');
 // Pull the page templates (P), titles (T), descriptions (D) and routes (RT) out of the inline script.
 const script = [...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('const P='));
 const defs = script.slice(0, script.indexOf('const pathKey='));
-const { P, T, D, RT, I, BP, fullT } = vm.runInNewContext(defs + ';({P,T,D,RT,I,BP,fullT})', {
+const { P, T, D, RT, I, BP, PK, fullT } = vm.runInNewContext(defs + ';({P,T,D,RT,I,BP,PK,fullT})', {
   matchMedia: () => ({ matches: false }), document: {}, window: {}, location: { hash: '', pathname: '/' }, navigator: {},
 });
 
@@ -66,6 +66,14 @@ function page(k, { notFound = false } = {}) {
     extra.push({ '@type': k === 'blog' ? 'Blog' : 'WebPage', '@id': url + '#webpage', url, name: t, description: d, isPartOf: { '@id': SITE + '/#website' }, inLanguage: 'en-CA' });
   }
   if (k === 'blog' || post) h = h.replace('</head>', `<link rel="alternate" type="application/rss+xml" title="Red Chair Marketing blog" href="${SITE}/blog/feed.xml">\n</head>`);
+  // Pricing page: package names and starting prices as structured data, read from the same list the page shows.
+  if (k === 'pricing') {
+    extra.push({ '@type': 'OfferCatalog', name: 'Monthly marketing packages', url, itemListElement: PK.map(([, name, desc, price]) => {
+      const n = String(name).replace(/&amp;/g, '&'), v = String(price).replace(/[^0-9.]/g, '');
+      return { '@type': 'Offer', name: n, url, seller: { '@id': SITE + '/#organization' }, itemOffered: { '@type': 'Service', name: n, description: String(desc).replace(/&amp;/g, '&') },
+        priceSpecification: { '@type': 'UnitPriceSpecification', minPrice: v, priceCurrency: 'CAD', unitText: 'month' } };
+    }) });
+  }
   if (CITIES[k]) {
     extra.push({ '@type': 'Service', name: `Digital marketing in ${CITIES[k]}`, serviceType: 'Digital marketing', description: d, url,
       provider: { '@id': SITE + '/#organization' }, areaServed: { '@type': 'City', name: CITIES[k], containedInPlace: { '@type': 'AdministrativeArea', name: 'British Columbia' } } });
